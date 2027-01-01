@@ -45,7 +45,7 @@ jobs:
 
       - name: Find Android project
         run: |
-          PROJECT_DIR=$(find project-source -name settings.gradle -o -name settings.gradle.kts | head -n 1)
+          PROJECT_DIR=$(find project-source \( -name settings.gradle -o -name settings.gradle.kts \) | head -n 1)
           if [ -z "$PROJECT_DIR" ]; then
             echo "Gradle project not found"
             exit 1
@@ -94,7 +94,7 @@ jobs:
           '''
 
           with gradle_file.open("a") as f:
-              f.write("\\n" + addition)
+              f.write("\n" + addition)
 
           print("JVM targets set to 17 in", gradle_file)
           PY
